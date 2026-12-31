@@ -406,19 +406,3 @@ This operating model maps directly to investment operations practice:
 | v0.5 | Multi-quarter ingestion (4 quarters of 13F data) |
 | v0.5 | Automated reporting readiness notification |
 | v0.5 | Additional managers (extended EDGAR universe) |
-
----
-
-## 14. Interview Talking Points
-
-**On the end-to-end operating model:**
-> "I think about investment data production as eight stages: intake, ingestion, validation, certification, triage, remediation, reporting release, and executive review. Most data pipelines only automate stages 2 and 3. The governance value comes from formalizing stages 1, 4, 5, 6, and 7 — the human-in-the-loop stages where someone has to make a decision and document it."
-
-**On idempotency:**
-> "Idempotency is a non-negotiable design principle for financial data ingestion. Re-running a pipeline should produce identical results. For SEC 13F data, that means deleting existing rows for a given accession number before inserting — so whether you run the pipeline once or ten times, you get the same result. This eliminates the entire class of 'duplicate position' bugs."
-
-**On the triage and escalation model:**
-> "When a reconciliation gate fails, the rule is: don't release data, and don't change the threshold without approval. Those two rules prevent the most common governance failure modes — releasing bad data under time pressure, and quietly expanding tolerances to make failures disappear. Every threshold change has to be documented in the decisions log with a reason and an approver."
-
-**On certification:**
-> "Certification is distinct from testing. Tests pass or fail automatically — that's the machine's job. Certification is a human saying 'I've reviewed the outputs, I understand any anomalies, and I approve this data for distribution.' In investment operations, that's a named person signing off before a report goes to a portfolio manager or investor. The governance structure has to make that sign-off explicit, not assumed."

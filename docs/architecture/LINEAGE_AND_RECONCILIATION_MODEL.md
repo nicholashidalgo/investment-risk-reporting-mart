@@ -368,16 +368,3 @@ This lineage model directly maps to investment operations requirements:
 | v0.5 | dbt docs DAG published as static site | Planned |
 | v0.5 | OpenLineage integration for automated column-level lineage | Planned |
 | v0.5 | N-PORT lineage stream (fund-level holdings) | Planned |
-
----
-
-## 14. Interview Talking Points
-
-**On lineage as audit evidence:**
-> "Lineage isn't just documentation — it's the answer to 'where does this number come from?' For every holding in the dashboard, I can trace back to the raw EDGAR XML, identify which accession number it came from, show the bronze-to-silver reconciliation, and explain any aggregation decisions. That chain of custody is what compliance and auditors actually need."
-
-**On reconciliation gate design:**
-> "I have two different tolerance levels for the 13F recon gates by design. The filing totals gate allows 0.001% because SEC XML reports in thousands of dollars — a $1,000 rounding difference on a $1B filing is a precision artifact, not an error. The bronze-to-silver gate allows exactly zero because the transformation is deterministic. Any non-zero variance there means the transformation code has a bug."
-
-**On SCD and historical accuracy:**
-> "Type 2 SCD on the security dimension means we can answer questions like 'what was GOOGL's sector classification on this date' even if it was reclassified later. That matters for historical backtest accuracy and for audit trails where you need to prove the data used in a past report matched the attributes the security had at that time."

@@ -4,7 +4,7 @@ Decisions are dated, written in past tense, and never deleted. If a decision is 
 
 ## 2026-05-06 — Reposition repo as governed investment data product
 
-**Context:** Repo currently reads as a synthetic risk-reporting demo. Recruiter market signal is generalist analytics, not specialist data product owner.
+**Context:** Repo currently reads as a synthetic risk-reporting demo. The project should show data product ownership, not only reporting.
 
 **Decision:** Reposition as "Governed Investment Data Product for Risk Reporting." Public regulatory data (SEC 13F) becomes the target source layer. Synthetic data retained only for seeded defect testing. README, MEASURED_IMPACT.md, and downstream documents will reflect this identity.
 
@@ -26,7 +26,7 @@ Decisions are dated, written in past tense, and never deleted. If a decision is 
 
 ## 2026-05-06 — Type 2 SCD pattern: dbt snapshot
 
-**Context:** Repo claimed Type 2 effective dating in resume bullets but had no SCD implementation. Closing the gap on dim_security first as the highest-value claim.
+**Context:** The repository described Type 2 effective dating but had no SCD implementation. Closing the gap on dim_security first as the most useful case.
 
 **Decision:** Use dbt snapshot for SCD capture. Strategy: check (no updated_at column exists on bronze.raw_security_master; dbt compares all six attribute columns on each snapshot run). Surface via dim_security_history (table) and dim_security_current (view). Idiomatic dbt pattern, well-documented, recognized by reviewers.
 

@@ -33,7 +33,7 @@ This work replaces synthetic portfolio positions in the investment-risk-reportin
 | MFS Investment Management | 0000350797 | Active mutual funds |
 | Loomis Sayles & Co LP | 0001543160 | Fixed income leaning |
 
-Rationale: All 5 are Boston-headquartered. Hiring managers at LMI, MFS, Wellington, Putnam, Eaton Vance, and other Boston buy-side firms will recognize peer firms in the dataset. Mix of investment styles ensures portfolio variety in the data shape.
+Rationale: five large managers with public filings. Mix of investment styles ensures portfolio variety in the data shape.
 
 **Note for tomorrow:** Wellington files under multiple CIKs. The 0000902219 above is Wellington Management Company LLP (operating company, has substantive holdings). Verify this is the correct CIK during ingestion.
 

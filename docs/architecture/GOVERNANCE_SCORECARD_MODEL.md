@@ -370,16 +370,3 @@ This scorecard model maps to investment data operations practices:
 | v0.5 | Historical scorecard trend table (one row per build) |
 | v0.5 | Automated reporting readiness email/alert |
 | v0.5 | Source freshness for date-type tables (raw_positions, raw_prices, raw_benchmarks, raw_ratings) |
-
----
-
-## 15. Interview Talking Points
-
-**On scorecard design:**
-> "I designed the scorecard around eight KPIs covering the dimensions that actually matter in investment data: test quality, freshness, reconciliation, metadata completeness, lineage coverage, certification, and composite readiness. The key insight is that 'all tests pass' is necessary but not sufficient — you also need freshness, recon status, and a human sign-off for reporting certification."
-
-**On the reporting readiness gate:**
-> "The composite reporting readiness flag replaces a manual checklist. Instead of an analyst asking five different questions before trusting the data, the scorecard answers them all in one view. In fund operations, this is the equivalent of a pre-NAV release checklist — except the checklist runs itself."
-
-**On different stakeholder views:**
-> "Different roles need different views of the same scorecard. A data steward needs the full KPI list with triage notes. An analyst needs a binary 'trust this or wait.' A data owner needs trend and certification status. An executive needs a one-paragraph summary. The same underlying data surfaces differently depending on the decision being made."

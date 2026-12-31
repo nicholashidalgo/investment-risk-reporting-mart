@@ -335,16 +335,3 @@ This AI governance framework maps to real investment firm requirements:
 | v0.5 | Evaluation gate checklist as runnable test suite | Planned |
 | Future | NL query assistant scoped to certified marts | Future |
 | Future | Anomaly detector for recon gate failures | Future |
-
----
-
-## 14. Interview Talking Points
-
-**On AI governance in investment data:**
-> "The first question I ask about any AI use case in investment data is: what data does the agent need, and what actions can it take? In this repo, the answer is that AI development tools can read marts and recon outputs freely, can suggest code changes, but can never write to the database, commit to git, or access credentials. That's documented in AGENTS.md as hard rules, not guidelines."
-
-**On semantic allowlist design:**
-> "The allowlist principle is: AI agents should have access to the smallest dataset necessary for the task. For a query assistant answering portfolio questions, that's the marts layer — aggregated, certified, no raw detail. For a code assist tool, it's the SQL files and schema.yml. Raw bronze tables are never appropriate AI agent inputs without a documented exception, because you haven't validated the data yet."
-
-**On the human approval gate principle:**
-> "Every action with real-world consequences — a database write, an external distribution, a change to a quality threshold — requires a human to approve it. AI agents can prepare the action, draft the analysis, flag the anomaly, but they don't complete the action. That's the design principle. In investment operations, this aligns with the four-eyes principle that governs most material financial processes."

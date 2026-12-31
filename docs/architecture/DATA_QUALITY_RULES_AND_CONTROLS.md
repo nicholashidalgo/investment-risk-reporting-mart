@@ -347,16 +347,3 @@ These control categories map directly to investment data quality programs at ass
 | v0.5 | Price outlier detection mart (PRC-003) |
 | v0.5 | Manager outlier detection (OUT-003) |
 | v0.5 | Automated reporting readiness scorecard (RPT-005) |
-
----
-
-## 14. Interview Talking Points
-
-**On building quality rules:**
-> "I categorize quality rules by dimension — completeness, uniqueness, referential integrity, freshness, reasonability, reconciliation, and reporting readiness. Each one has a different enforcement mechanism: declarative schema tests for column-level rules, singular SQL tests for business logic, and reconciliation models for aggregate controls. The hierarchy matters: completeness and uniqueness must pass before reconciliation even runs."
-
-**On reconciliation tolerance design:**
-> "The bronze-to-silver gate is set to exact zero variance because the transformation is deterministic — if the transformation changes a value, that's a bug, not a rounding difference. The filing totals gate allows 0.001% because that's the precision of the SEC's own XML format, which reports in thousands of dollars. Choosing the right tolerance requires understanding the source system's precision, not just picking a number."
-
-**On test severity:**
-> "Everything is severity error in this repo — no warn-only tests. In a production environment you might use warn for informational signals like zero-value holdings, but I want to develop the habit of treating data quality as binary: the build either passes or it doesn't. The zero-value holdings case is handled as a separate informational recon model rather than a warning on a test."

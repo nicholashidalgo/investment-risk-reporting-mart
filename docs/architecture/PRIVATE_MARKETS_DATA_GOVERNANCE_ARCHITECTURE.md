@@ -287,19 +287,3 @@ This architecture directly maps to investment operations data governance in the 
 | v0.5 | N-PORT integration (fund-level holdings) | New edgar_client module |
 | v0.5 | Issuer normalization (LEI, FIGI) | External reference data |
 | v0.5 | Row-level security on consumption layer | Database role configuration |
-
----
-
-## 14. Interview Talking Points
-
-**On governance architecture:**
-> "The repo implements a layered governance model: bronze is raw-as-ingested and append-only, silver is conformed with Type 2 history on key dimensions, marts are certified for consumption, and a reconciliation layer runs 7 automated gates before any mart data is considered reportable. Every gate either blocks the build on failure or produces documented evidence for stewardship review."
-
-**On reconciliation controls:**
-> "The bronze-to-silver gate enforces exact zero variance — any transformation that changes a holding total fails the build immediately. That's the same class of control as a position break report in fund operations. The filing totals gate allows a 0.001% tolerance, which is the SEC's own rounding precision, and we've verified all 5 filings fall within it."
-
-**On real data:**
-> "The 13F holdings data is real regulatory data from EDGAR — 30,135 holdings from five institutional managers filing for Q4 2025. We ingest it via the EDGAR submissions API, parse the XML information tables, load to bronze with idempotency, and reconcile every step. That's a real data pipeline with real quality controls, not synthetic fixtures."
-
-**On SCD and history:**
-> "Type 2 SCD on dim_security tracks when a security's attributes change — ticker, asset class, sector, rating. The snapshot uses dbt's check strategy, which is how you'd implement this idiomatically in a modern data stack. We have custom tests that validate no overlapping validity periods and exactly one current row per security, which are the two things that typically go wrong in SCD implementations."

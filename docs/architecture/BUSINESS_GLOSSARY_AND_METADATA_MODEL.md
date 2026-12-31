@@ -451,16 +451,3 @@ A business glossary is required in investment data governance because:
 | v0.5 | Treasury Rate term with FRED integration | Planned |
 | v0.5 | Issuer term with dim_issuer (LEI, FIGI) | Planned |
 | v0.5 | Benchmark Constituent term with weights | Planned |
-
----
-
-## 15. Interview Talking Points
-
-**On business glossary value:**
-> "Without a glossary, 'holding' means different things to different teams. On a 13F, a manager reports one row per security per discretion category — so a single position might have three rows. For risk analytics, you want one row per position. We made that grain decision explicit in DECISIONS.md and defined it here so anyone joining or maintaining the model understands exactly what they're working with."
-
-**On metadata and schema.yml:**
-> "Descriptions in schema.yml aren't just documentation — they're the source of truth for the dbt docs catalog and for any downstream tool that reads column metadata. When I write `description: 'Market value in thousands of USD, as reported on SEC Form 13F. May be zero for positions below $500 due to filing precision.'`, that's the glossary definition implemented in code."
-
-**On CUSIP as a join key:**
-> "The 13F pipeline joins to dim_security on CUSIP rather than ticker because CUSIPs are stable across name changes, mergers, and ticker reassignments. That's a real investment data architecture decision — you never join positions to securities on ticker if you have a CUSIP, because tickers are reused and reassigned over time."
